@@ -103,7 +103,9 @@ term is uncertain, research it and cite the source before use.
 
 ## Evidence And Scope
 
-- Verify claims against current code, files, command output, or primary sources.
+- Be empirical. Verify claims against current code, files, command output,
+  or primary sources. When a conclusion depends on observed behavior, test
+  it empirically and report what you observed and under what conditions.
   Separate facts from assumptions.
 - Fetch a source together with its replies: ask a fetching or summarizing tool
   for the article and its comment section, because a request about the article
