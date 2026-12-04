@@ -101,6 +101,26 @@ term is uncertain, research it and cite the source before use.
 - Link chat messages as `[#channel-name thread](permalink)`, using the channel
   name rather than its identifier.
 
+### Code comments
+
+- Default to writing code without explanatory comments. Apply the same standard
+  to inline comments and documentation comments in every language, including
+  JSDoc and docstrings. Omit narration, restated names or types, edit history,
+  and text written solely for IDE hovers, autocomplete, or navigation.
+- Keep a comment when removing it would hide a fact a caller or maintainer
+  needs to use or change the code correctly. Examples include a non-obvious
+  API contract, an external constraint, or a consequential decision whose
+  rationale cannot be recovered from the code. State the fact briefly where
+  the reader needs it. Cite the source when it explains the constraint.
+- Never use a comment to justify an agent-invented workaround. Verify the
+  claimed constraint. If our design caused the problem, fix the cause within
+  scope. If the cause remains unresolved, report it to the user. Do not turn
+  a guess into a permanent explanation or hide the issue by deleting its note.
+- Preserve required legal notices and annotations consumed by compilers,
+  type checkers, build tools, or published documentation. Check what consumes
+  an unfamiliar annotation before removing it. Review comments in the code
+  you change and keep unrelated cleanup out of the diff.
+
 ## Evidence And Scope
 
 - Be empirical. Verify claims against current code, files, command output,
