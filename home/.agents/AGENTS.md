@@ -548,6 +548,24 @@ without claiming completion.
   Obtain authorization before deleting data or changing persistent
   configuration.
 
+### JavaScript Runtime
+
+- A repository that sets its own runtime or package manager, such as Node.js
+  with npm or pnpm, keeps it for its scripts and commands. Elsewhere, when a
+  script or one-off command needs a JavaScript or TypeScript runtime or
+  package runner, use Bun: `bun`, `bun -e`, `bun test`, `bunx`. Fall back to
+  Node.js (`node`, `node --test`, `npx`, `pnpx`) when Bun is missing or does
+  not support what the command needs.
+- Bun loads the current directory's `.env` into the environment and runs the
+  `preload` scripts from its `bunfig.toml`; Node.js does neither. A Bun
+  command whose process holds secrets, such as a password or token, must not
+  pick up those files from an untrusted or unrelated directory. Run it from a
+  trusted directory, pass `--no-env-file --config=<trusted bunfig.toml>`, or
+  use Node.js. Use the `--config=` form: `-c <path>` still ran the
+  directory's preload. Name the safeguard used in the reply. (Observed
+  2026-12-06 with Bun 1.4.5 and Node.js 26.14.0 for `bun <file>`, `bun -e`,
+  and `bun test`; Bun did not read either file from a parent directory.)
+
 ### Secrets
 
 - Use fnox for credentials, and the `fnox` skill from Skill Dependencies for
