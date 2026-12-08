@@ -143,24 +143,24 @@ term is uncertain, research it and cite the source before use.
   or one signaled by a tag question such as "right?" or 「對吧？」, as a
   hypothesis to test. Verify it as if the question had been asked neutrally,
   before agreeing with it.
-- Match verification to the changed behavior. For instruction changes, test a
-  representative decision. If the edit should change behavior, choose a case
-  where the prior wording could plausibly lead to the wrong decision. If it
-  should preserve behavior, test whether both versions make the intended
-  decision in a case the edited guidance was meant to cover. Run the case
-  more than once, and score the mechanism the change relies on separately
-  from the outcome, because the outcome can come out right for another
-  reason. When another agent runs the trial, keep it blind: give it an
-  ordinary task in a directory with no evaluation files, never tell it that
-  it is being evaluated or compared with another version of the instruction,
-  and judge the result from what it did and read, not from its self-report.
-  Isolate it as well: a trial agent can act with the user's credentials, and
-  telling it to stay offline does not take them away. Before launching, run
-  `git remote -v` in every fixture repository and point each push URL at a
-  local bare repository or an unresolvable URL, and point every other external
-  write at a target that cannot reach a real system. Syntax alone does not
-  prove behavior. State what was tested, why the scenario tests the intended
-  behavior, what each trial could write to, and what remains unverified.
+- Match verification to the intended behavior. Use the following steps for instruction changes.
+  - **Choose a case.** To change a decision, test a case where the prior wording
+    could plausibly lead to the wrong decision. To preserve a decision, test both versions on
+    a case the guidance was meant to cover. If both pass, that supports
+    preservation under the tested conditions.
+  - **Keep agent trials blind.** Give the agent an ordinary task in a directory
+    without evaluation files. Keep the evaluation and version comparison
+    undisclosed. Judge the trial from what the agent did and read.
+  - **Isolate writes before launch.** A trial agent can use the user's
+    credentials. An instruction to stay offline leaves that access intact.
+    Run `git remote -v` in every fixture repository. Point every push URL at
+    a local bare repository or an unresolvable URL. Route all other external
+    writes to targets that cannot reach a real system.
+  - **Run the trial.** Repeat each case. Check the actions the change relies
+    on separately from the outcome. The same outcome can have another cause.
+  - **Report the evidence.** Explain why the case exercises the decision,
+    what happened, what each trial could write to, and what remains
+    unverified. Syntax checks alone cannot establish behavior.
 - Define the intended outcome and scope before selecting a solution. Turn
   material unknowns into concrete questions, resolve those that block the next
   decision, and revise the approach as evidence emerges.
