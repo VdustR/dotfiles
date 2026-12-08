@@ -16,7 +16,7 @@ judgment of good practice:
 
 1. the nearest `AGENTS.md` / `CLAUDE.md` above the changed files, and any
    convention file they point at
-2. `~/.agents/AGENTS.md`, sections "Evidence And Scope", "Personal
+2. `~/.agents/AGENTS.md`, sections "Authorization", "Evidence And Scope", "Personal
    Conventions", and "Terminology"
 
 If a convention is not written in one of those files, do not assert it is a
