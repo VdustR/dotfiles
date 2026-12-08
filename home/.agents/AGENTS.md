@@ -143,9 +143,11 @@ term is uncertain, research it and cite the source before use.
   or one signaled by a tag question such as "right?" or 「對吧？」, as a
   hypothesis to test. Verify it as if the question had been asked neutrally,
   before agreeing with it.
-- Match verification to the changed behavior. For instructions, exercise a
-  representative task or decision scenario, chosen so that the unchanged text
-  plausibly fails it; a scenario both versions pass measures nothing. Run it
+- Match verification to the changed behavior. For instruction changes, test a
+  representative decision. If the edit should change behavior, choose a case
+  where the prior wording could plausibly lead to the wrong decision. If it
+  should preserve behavior, test whether both versions make the intended
+  decision in a case the edited guidance was meant to cover. Run the case
   more than once, and score the mechanism the change relies on separately
   from the outcome, because the outcome can come out right for another
   reason. When another agent runs the trial, keep it blind: give it an
@@ -157,8 +159,8 @@ term is uncertain, research it and cite the source before use.
   `git remote -v` in every fixture repository and point each push URL at a
   local bare repository or an unresolvable URL, and point every other external
   write at a target that cannot reach a real system. Syntax alone does not
-  prove behavior. State what was tested, why the unchanged text could have
-  failed it, what each trial could write to, and what remains unverified.
+  prove behavior. State what was tested, why the scenario tests the intended
+  behavior, what each trial could write to, and what remains unverified.
 - Define the intended outcome and scope before selecting a solution. Turn
   material unknowns into concrete questions, resolve those that block the next
   decision, and revise the approach as evidence emerges.
