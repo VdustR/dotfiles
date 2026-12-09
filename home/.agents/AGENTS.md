@@ -335,55 +335,19 @@ signal to reassess the action, not a verdict on it.
 
 ## Chat Collaboration
 
-Use `vp-session-management` to infer each assignment's relationship from the
-promised outcome and verified task context. Independent task sessions own their
-completion, acceptance verification, and direct user reporting; their unfinished
-work does not block the originating session. Necessary subtasks remain part of
-the coordinator's delivery, integration, and acceptance responsibility. Shared
-ancestry, repository, or sidebar membership does not establish a dependency.
+Use `vp-session-management` for assignments, handoffs, reporting windows, and
+responsibility transfers. Independent sessions verify and report their own
+work. For a required subtask, the coordinator retains integration and acceptance
+until an authorized receiver accepts that responsibility. A child's completion
+report alone leaves acceptance pending. Reply in the chat where the user asks.
 
-Record delivery responsibility, reporting window, and archive authority
-separately, using the user's instructions and authorized brief. Give the
-receiver only the scope, authority, verified facts, next action, and precise
-source locations and lookup methods. Instruct it to identify the next missing fact,
-read the smallest relevant section, and expand only for a material gap.
-Governing instructions and required workflow references still apply.
-
-- **Delivery responsibility:** Name who delivers, who verifies acceptance, and
-  what evidence completes the task. Keep required integration and verification
-  with their assigned owner until an authorized transfer is accepted. A sent
-  report or completed child turn leaves acceptance pending.
-- **Reporting window:** In single-window work, the coordinating chat reports to
-  the user. The child makes results and non-urgent findings available through an
-  authorized route. In direct collaboration, the child reports its own task to
-  the user and shares only the evidence, decisions, and blockers needed for
-  integration. Reply in place when the user asks a question or adds a
-  requirement. Switch the reporting window for the affected task when the user
-  explicitly redirects it. Keep delivery ownership and archive authority
-  separate from that switch. When intent is unclear, use the last verified
-  arrangement and clarify only when the next action depends on it.
-- **Escalation:** Raise time-sensitive risks or decisions through the authorized
-  reporting route. If that route is unavailable, use an authorized fallback or
-  retain the result and blocker with an owner and resume condition. Any prompt
-  sent to another chat still requires user authorization. A recipient's silence
-  leaves receipt, acceptance, and responsibility transfer unverified.
-- **Archive authority:** A coordinating chat may archive a child without
-  asking again when the user explicitly authorized that actor and target in
-  advance, acceptance is verified, any required transfer is confirmed, and
-  the child has completed the applicable closeout checks in
-  `vp-session-wrapup`. Verify that required results are preserved and no
-  unresolved child risk, TODO, or item requiring the user's attention remains.
-  Keep the child open if any prerequisite is unknown. Recheck current
-  instructions before archiving and report archival only after readback.
-  Authority to archive the child does not cover archiving the coordinating
-  chat. Evaluate that chat's authority, delivery, and closeout separately.
+Sending a prompt to another chat requires user authorization. To archive a
+child, follow `vp-session-wrapup` under explicit authorization for that actor
+and target. The child's acceptance, preservation, and closeout must be verified.
+Archiving the coordinator requires separate authority.
 
 ### Session Management
 
-- Use `vp-session-management` for assignment classification, coordination,
-  responsibility transfers, and authorized naming and grouping. Read only the
-  coordination or metadata references needed for the pending decision. It owns
-  the procedure; these defaults supply preferences and standing authorization.
 - Once a durable objective is clear, use `vp-session-management` to name the
   current session, including when work starts directly with implementation.
   Revisit the name if the objective materially changes. Preserve a name the
@@ -392,16 +356,10 @@ Governing instructions and required workflow references still apply.
   objective or parent-child relationship when supported. Preserve the user's
   existing organization. This does not authorize searching unrelated history
   to discover possible groups.
-- Skip an unsupported or failed harness operation, or one with inconclusive
-  readback, and continue safe, authorized task work. Retain the last verified
-  state; use a cheap supported read-only check when it can clarify the result.
-  Do not blindly retry, bypass controls, or turn session bookkeeping into a
-  task blocker, required user action, or BYE TODO. An uncertain dispatch or
-  message does not establish receipt, acceptance, or responsibility transfer;
-  preserve ownership and avoid conflicting duplicate work. Required substantive
+- Follow `vp-session-management` when a session operation fails or its result
+  is uncertain. Continue safe work with the last verified ownership. Required
   delivery, verification, preservation, and explicitly assigned archival remain
-  obligations. Report skipped operations when requested or relevant to
-  coordination, without claiming success.
+  obligations.
 - This is standing authorization for routine session naming and grouping only.
   It does not authorize creating, messaging, archiving, deleting, interrupting,
   or moving sessions between execution environments or access boundaries.
