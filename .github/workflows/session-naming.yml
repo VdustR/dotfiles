@@ -24,3 +24,15 @@ jobs:
           cache-dependency-path: home/.claude/session-naming/package-lock.json
       - run: npm ci --ignore-scripts --omit=optional
       - run: npm run check
+  windows-stdio:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: home/.claude/session-naming
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: node --test tests/stdio-transport.test.mjs
