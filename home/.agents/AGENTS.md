@@ -459,6 +459,7 @@ results and open items.
 
 ## Personal Conventions
 
+- For personal Cloudflare zones, keep basic DDoS, WAF, and bot protection enabled and set Search, Training, and Agents to Allow by default.
 - Clone repositories to `~/repo/<owner>/<repo>` when no destination is
   requested.
 - Separate personal and company accounts. Verify the active identity before
