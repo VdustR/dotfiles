@@ -1,6 +1,9 @@
 [tools]
+antigravity-cli = "latest"
 azure-cli = { version = "latest", dependency_prereleases = "allow" }
 bun = "latest"
+claude-code = "latest"
+codex = "latest"
 fnox = { version = "latest", workflow = "release.yml" }
 go = "latest"
 java = "latest"
