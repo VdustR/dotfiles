@@ -173,7 +173,7 @@ This gives a cost-conscious default while preserving a deliberate escalation pat
 
 ## Selected dotfiles configuration
 
-Checked against the repository on 2026-11-02. The research above still reflects 2026-07-17.
+The dotfiles no longer install `light-worker` for Codex or Claude Code as of 2026-12-13. The configuration below describes the 2026-11-02 snapshot. The research above reflects 2026-07-17.
 
 The personal dotfiles use one permissive light-work role per product rather than a multi-tier router:
 
