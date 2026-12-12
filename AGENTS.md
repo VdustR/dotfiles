@@ -15,8 +15,6 @@ When asked to apply or install these dotfiles, follow the instructions below.
 | (symlink created at install) | `~/.config/opencode/AGENTS.md` | opencode global rules, linked to `~/.agents/AGENTS.md` |
 | (symlink created at install) | `~/.kimi-code/AGENTS.md` | Kimi Code CLI global instructions, linked to `~/.agents/AGENTS.md` |
 | (generated at install) | `~/.claude/CLAUDE.md` | Claude Code wrapper that imports `~/.agents/AGENTS.md` |
-| `home/.claude/agents/convention-warden.md` | `~/.claude/agents/convention-warden.md` | Personal Claude Code read-only verifier for repository conventions and evidence discipline |
-| `home/.claude/agents/slop-warden.md` | `~/.claude/agents/slop-warden.md` | Personal Claude Code read-only verifier for prose against the writing standard |
 | `home/.claude/session-naming/` | `~/.claude/session-naming/` | Native session-naming hooks and a scoped official-SDK command |
 | `home/.config/mise/config.toml` | `~/.config/mise/config.toml` | mise global tool configuration |
 | `home/.config/fnox/config.toml` | `~/.config/fnox/config.toml` | fnox global config: output redaction and the macOS Keychain provider, no secret entries |
@@ -41,11 +39,10 @@ When asked to apply or install these dotfiles, follow the instructions below.
    ```
    `~/.agents/AGENTS.md` holds the file because it is the tool-neutral cross-tool location rather than one client's directory; Kimi Code documents it directly, and a client that adopts the same convention needs no new link. Every link target is relative, so it survives a home directory at a different path. Each linked path is the documented user-level default for its client: `~/.codex/AGENTS.md` for Codex, `~/.gemini/GEMINI.md` for Gemini CLI and for Antigravity, `~/.config/opencode/AGENTS.md` for opencode, and `~/.kimi-code/AGENTS.md` for Kimi Code CLI under the default `KIMI_CODE_HOME`.
 
-3. **Claude Code config**: Generate the wrapper and copy personal agents
+3. **Claude Code config**: Generate the wrapper
    ```bash
-   mkdir -p ~/.claude/agents
+   mkdir -p ~/.claude
    printf '@~/.agents/AGENTS.md\n' > ~/.claude/CLAUDE.md
-   cp home/.claude/agents/convention-warden.md home/.claude/agents/slop-warden.md ~/.claude/agents/
    ```
 
 4. **mise global tools**: Copy config, then install from the home directory — running near the in-repo copy would hit mise's trust gate
@@ -104,8 +101,7 @@ When user requests adding a new CLI tool:
 
 - If a target file already exists with different content, inspect and show the diff before overwriting. Proceed when the user already authorized applying those changes and the target has no unrelated edits; otherwise ask. If it is identical, skip it and report no change.
 - Installable dotfiles live under `home/`, mirroring their `~` targets. Files tracked at repo-root mirror paths get auto-loaded as live config by tools running inside this repo — a tracked `.claude/CLAUDE.md` once duplicated the personal instructions in every Claude Code session, and a root-level mise config trips mise's trust gate — so keep the repo root for repo documentation and repo-only files
-- The Claude Code wrapper is generated at install instead of being shipped as a file: it is a single import line, see step 3. Claude Code agent definitions under `home/.claude/agents/` are normal installable dotfiles.
-- `convention-warden.md` and `slop-warden.md` cite `home/.agents/AGENTS.md` sections by heading name. When a cited heading is renamed or removed, update both agent rubrics in the same change. `slop-warden.md` resolves `vp-clear-writing` and, for summary portions, `vp-tldr` through the shared instructions' Skill Dependencies; this repository does not install those skills.
+- The Claude Code wrapper is generated at install instead of being shipped as a file: it is a single import line, see step 3.
 - The step 2 client paths are symlinks rather than copies because none of those files has content of its own; each one is an alias for `~/.agents/AGENTS.md`, so one edit reaches every client without a re-install. Every other installable dotfile is a distinct file and stays a copy.
 - A client that writes to its own memory file writes through those symlinks into `~/.agents/AGENTS.md`. Gemini CLI can edit a memory file to persist an instruction, and its Auto Memory feature drafts patches for review, though that feature is off by default. Read an unexpected `diff home/.agents/AGENTS.md ~/.agents/AGENTS.md` as such a write, then either move the addition into this repository or revert it.
 - Clients deliberately left out of step 2, rechecked when one of them is installed: MiMo Code (Xiaomi) documents only JSONC config under `~/.config/mimocode/` and an AGENTS.md at project level, with no global markdown instruction file; the MiniMax CLI `mmx-cli` generates media rather than acting as a coding agent, so it reads no instruction file; DeepSeek publishes no first-party coding CLI with a documented global instruction path.
