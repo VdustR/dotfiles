@@ -31,6 +31,7 @@ Then ask:
 | `AGENTS.md` | Shared repository instructions for coding agents |
 | `CLAUDE.md` | Claude Code wrapper that imports root `AGENTS.md` |
 | `.gitignore` | Repo-only ignores (worktrees, runtime artifacts) |
+| `home/.bunfig.toml` | Bun waits 24 hours before resolving newly published npm versions |
 | `home/.gitignore` | Global gitignore (macOS, local files) |
 | `home/.agents/AGENTS.md` | Shared personal agent instructions, installed once and linked into each agent client |
 | `home/.claude/session-naming/` | Native Claude Code lifecycle integration for automatic session naming |
@@ -40,6 +41,8 @@ Then ask:
 ## Manual Installation
 
 See [AGENTS.md](AGENTS.md) for detailed installation steps.
+
+For [Bun](https://bun.sh/docs/runtime/bunfig#install-minimumreleaseage), copy `home/.bunfig.toml` to `~/.bunfig.toml` if the file is missing. If it exists, set `minimumReleaseAge = 86400` under `[install]` and preserve the other settings.
 
 ## License
 
