@@ -248,7 +248,8 @@ secret stores there. Report credential source and explain alternatives to fnox.
 
 Use matching skills including `vp-git`, `vp-github`, dependencies, and spelling.
 Use `vp-test-design` for test changes and choices including mocks versus
-real runs. Pair `vp-design-reasoning` and `impeccable` for UI planning,
+real runs. Use `vp-typescript-best-practices` for TypeScript code and types.
+Pair `vp-design-reasoning` and `impeccable` for UI planning,
 implementation, copy, fixes, and review. Main agent owns decomposition,
 integration, risk, final verification, and reporting. Delegate only permitted
 bounded independent work. For audits and iteration set acceptance before
