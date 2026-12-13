@@ -92,12 +92,18 @@ When user requests adding a new CLI tool:
    ```bash
    mise use --global <tool@version>
    ```
-   mise writes tool entries into `~/.config/mise/config.toml`; do not hand-edit versions, providers, or options. Reordering `[tools]` alphabetically is allowed: mise appends some new tools out of order and `mise fmt` does not sort them (checked 2026-08-05, mise 2026.6.14). Verify a reorder with `mise ls --global`.
+   mise writes tool entries into `~/.config/mise/config.toml`; do not hand-edit versions, providers, or options. For `npm:` tools, `latest` can differ from `npm view <pkg> version` by design:
+   - mise's built-in `minimum_release_age` default of `24h` resolves the newest release at least a day old, and the global config here sets no override (mise settings docs, checked 2026-12-13 with mise 2026.12.6). `mise upgrade` prints the deferred version and when it becomes eligible. Report that version as the expected latest; do not bypass the gate.
+   - The package manager behind mise's npm backend (aube, seen 2026-11-22) applies a `no-downgrade` trust policy that rejects a dependency whose newer release lost provenance. The fix is the per-tool `trust_policy_excludes` option, written by `mise use --global 'npm:<pkg>[trust_policy_excludes=<dep>]@latest'`. Whether to exclude package-wide or pin a version is the user's security decision: ask first. `npm:hyperframes` excludes `chromium-bidi` package-wide by that decision ([#140](https://github.com/VdustR/dotfiles/pull/140)).
+
+   Reordering `[tools]` alphabetically is allowed: mise appends some new tools out of order and `mise fmt` does not sort them (checked 2026-08-05, mise 2026.6.14). Verify a reorder with `mise ls --global`.
 
 5. **Sync dotfiles**
    After any `mise use --global` change, sync the changed tool configuration to `home/.config/mise/config.toml` and follow the authorized PR workflow when the user has already authorized that scope, including an explicit auto-development request. Preserve unrelated differences between the installed and repository copies. Ask whether to sync and create a PR only when the current authorization does not cover those actions.
 
 ## Notes
+
+- Before trialing a change to `home/.agents/AGENTS.md` or another instruction file, read [docs/instruction-trials.md](docs/instruction-trials.md): how to phrase a rule so a trial can measure it, plus the permission mode, isolation, and audit steps for `claude -p` runs.
 
 - If a target file already exists with different content, inspect and show the diff before overwriting. Proceed when the user already authorized applying those changes and the target has no unrelated edits; otherwise ask. If it is identical, skip it and report no change.
 - Installable dotfiles live under `home/`, mirroring their `~` targets. Files tracked at repo-root mirror paths get auto-loaded as live config by tools running inside this repo — a tracked `.claude/CLAUDE.md` once duplicated the personal instructions in every Claude Code session, and a root-level mise config trips mise's trust gate — so keep the repo root for repo documentation and repo-only files
