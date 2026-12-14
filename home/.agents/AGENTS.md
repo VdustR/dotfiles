@@ -263,6 +263,9 @@ act and verify. Use the UI when needed. Verify account, environment, and
 target first. Keep authorization unchanged, capture only
 necessary data, and close only sessions opened for the task.
 
+When instructions call for `agent-browser`, use `browser-skill` instead
+unless the user specifies a tool. If no equivalent exists, report the gap.
+
 ### Processes
 
 Own background work. Use `vp-long-running-processes` for persistent servers,
