@@ -1,4 +1,5 @@
 [tools]
+1password = "latest"
 azure-cli = { version = "latest", dependency_prereleases = "allow" }
 bun = "latest"
 fnox = { version = "latest", workflow = "release.yml" }
