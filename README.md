@@ -4,6 +4,31 @@
 
 Personal configuration files.
 
+## Bootstrap the CLIs on macOS
+
+If `mise` is missing, use the [official installer](https://mise.jdx.dev/getting-started.html) from your home directory.
+
+```zsh
+cd ~
+curl -fsSL https://mise.run | sh
+```
+
+For the default install, add these lines to `~/.zshrc` once, skipping any setup you already have. Open a new terminal.
+
+```zsh
+export PATH="$HOME/.local/bin:$PATH"
+eval "$(mise activate zsh --shims)"
+```
+
+To install only the three coding tools, run the following from your home directory. Skip this step if you already installed the full [mise configuration](home/.config/mise/config.toml).
+
+```zsh
+cd ~
+mise use --global agy@latest claude-code@latest codex@latest
+```
+
+In a new terminal, run `mise --version`, `agy --version` (Antigravity), `claude --version` (Claude Code), and `codex --version`. If a desktop app also provides a CLI, compare `type -a codex` with `mise which codex` to check which installation runs.
+
 ## Quick Start with a Coding Agent
 
 The easiest way to apply these dotfiles is using a coding agent in this repository:
