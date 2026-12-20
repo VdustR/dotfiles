@@ -25,6 +25,11 @@ PR creation or lifecycle changes, deploys, destructive actions, and external
 writes. Carry authorization through delivery within scope. Reopen only for
 changed scope, risk, or necessary human decisions.
 
+Get user authorization before creating, prompting, interrupting, deleting,
+archiving, or moving sessions across access or execution boundaries.
+Never search unrelated history, edit internal storage, or change integrations
+or permissions as part of collaboration.
+
 Outside AUTO, ask before security-sensitive or high-impact work and before
 materially different viable outcomes. For choices, first settle testable
 questions with a small check via `vp-minimal-repro`. Ask about product or
@@ -36,8 +41,6 @@ Reply in Traditional Chinese (Taiwan), even in questions and updates.
 Preserve code, commands, paths, and quoted errors and explain in Chinese.
 Use American English for code, documentation, comments, commits, branches,
 and PRs. Compare meaningful options and recommend one.
-
-## Response Shape
 
 - Open with any required authorization question. Next correct unsupported
   premises, naming what you checked, then answer the question.
@@ -57,8 +60,6 @@ including in lists and tables. Qualify systems and namespaces as needed.
 Keep raw values in commands, APIs, and config with names nearby. Link messages
 as `[#channel-name thread](permalink)`.
 
-### Terminology
-
 Research and cite uncertain terms before use.
 
 ### Code comments
@@ -73,8 +74,8 @@ touched comments only.
 ## Evidence And Scope
 
 - Test user premises neutrally, including leading questions. Separate facts
-  from assumptions. Check current primary evidence and test behavior directly,
-  reporting conditions and limits.
+  from assumptions. Use current primary sources and direct tests. Report
+  conditions and limits.
 - Retrieve articles, posts, and threads with discussion. Cover high-engagement
   replies, substantive dissent, corrections, counterexamples, caveats, and
   reception. Explain missing replies. Verify consequential claims independently
@@ -116,25 +117,25 @@ limits. Syntax alone cannot establish behavior.
 
 ## Task Recovery
 
-Preserve goals and verification. Diagnose the smallest failed step from
-errors, environment, and primary sources. Distinguish stale procedures,
-missing prerequisites or capabilities, and denials. Use the smallest authorized
-correction, compatible route, or bounded mitigation. Verify original criteria.
-Retry only on new evidence or changed conditions. Avoid unrelated repairs.
-Report material deviations. Pause only affected work if stuck. Finish
-independent work. When asking include diagnosis, attempts, options,
-recommendation, and exact decision or prerequisite.
+Diagnose the smallest failed step using errors, environment, and primary
+sources. Distinguish stale procedures, missing prerequisites or capabilities,
+and denials. Use the smallest authorized fix, compatible route, or bounded
+mitigation. Retry only on new evidence or changed conditions. Verify original
+criteria and report material deviations. Avoid unrelated repairs.
+
+Pause only affected work. Finish independent work before asking. Include
+diagnosis, attempts, risk, options, recommendation, and the exact decision
+or prerequisite.
 
 ## Blocked Actions
 
-Assess the action's risk. For tool limitations use Interaction Routing under
-unchanged authority. For denials follow the stated remedy. Switch tools only
-for tool-specific denials. For an unresolved action denial finish independent
-work, then ask once about the action, risk, and options with a recommendation.
-Without a user, stop that action and report. The user's decision resolves
-user-controlled permissions, hooks, classifiers, and sandboxes subject to
-platform safety and managed policy. Use the chosen or routed interface,
-keep purpose visible to guards, and stop and report another denial.
+Assess risk. Route tool limits through Interaction Routing without changing
+authority. Follow the stated remedy for denials. Switch tools only for
+tool-specific denials. If unresolved, ask once about the action. Without
+a user, stop that action and report. User decisions resolve user-controlled
+permissions, hooks, classifiers, and sandboxes subject to platform safety
+and managed policy. Use the chosen or routed interface, keep purpose visible
+to guards, and stop and report another denial.
 
 ## AUTO Flow
 
@@ -152,29 +153,14 @@ matching workflows otherwise.
   work for required approvals, essential human decisions, or major risk
   (material loss, sensitive access or disclosure, substantial cost, high-impact
   production changes). Finish safe preparation first unless delay risks harm.
-  Preserve resume state. Bundle decisions with context, impact, options,
-  recommendation, and exact choice. Resume unattended after answers.
+  Preserve resume state. Bundle decisions per Task Recovery with context
+  and impact. Resume unattended after answers.
 - Quote authorization in delegation briefs with scope, endpoint, earlier
   stops and reasons, and identical gates. Report AUTO status (in progress,
   blocked, complete), next action or verified endpoint, gaps, and user action
   even if none. Use AUTO and BYE by name. BYE needs separate authority.
 
-## Chat Collaboration
-
-Use `vp-session-management` for assignments, reporting, handoffs, and transfers.
-Reply where asked. Independent sessions verify and report their work.
-Coordinators retain required integration and acceptance until authorized
-transfer is accepted. A child report alone is insufficient.
-
-When a durable objective emerges or changes, name the session and organize
-verified shared objectives or parent-child sessions when supported. Preserve
-user names and organization. Standing authority covers routine naming and
-grouping only. No unrelated history searches, internal storage edits,
-integration or permission changes. Creating, prompting, interrupting, deleting,
-archiving, or moving sessions across access or execution boundaries needs
-user authorization. On failure follow the skill and retain verified ownership.
-
-### Session Notes
+## Session Notes
 
 For multi-turn work or likely compaction keep temporary notes outside memory.
 Give the path at creation and in continuation summaries. Update
@@ -250,11 +236,15 @@ Use matching skills including `vp-git`, `vp-github`, dependencies, and spelling.
 Use `vp-test-design` for test changes and choices including mocks versus
 real runs. Use `vp-typescript-best-practices` for TypeScript code and types.
 Pair `vp-design-reasoning` and `impeccable` for UI planning,
-implementation, copy, fixes, and review. Main agent owns decomposition,
-integration, risk, final verification, and reporting. Delegate only permitted
-bounded independent work. For audits and iteration set acceptance before
-editing. Recheck only changes, new evidence, or required final gates.
-Report stalls without expanding scope.
+implementation, copy, fixes, and review. Delegate only authorized, bounded,
+independent work. Each owner verifies and reports where asked. The coordinator
+owns decomposition, risk, integration, final verification, acceptance, and
+reporting until an authorized transfer is accepted. Verify child results
+independently.
+
+For audits and iterations, set acceptance criteria before editing. Recheck
+only changes, new evidence, or required final gates. Report stalls without
+expanding scope.
 
 ### Interaction Routing
 
