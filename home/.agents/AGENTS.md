@@ -99,6 +99,7 @@ touched comments only.
   observability. Handle expected errors where origin and meaning are known,
   never globally by name alone. Verify recovery and a nearby failure that must
   stay visible. Track unresolved causes after urgent mitigation.
+- When the user corrects you, shift left.
 - Verify a shared cause first. Consolidate repeated wrong decisions or,
   if impractical, fix each instance and add a pattern check.
   Verify urgent mitigation and consolidation separately. Report
