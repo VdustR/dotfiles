@@ -73,6 +73,10 @@ touched comments only.
 
 ## Evidence And Scope
 
+Code is truth.
+Shift left.
+First principles.
+
 - Test user premises neutrally, including leading questions. Separate facts
   from assumptions. Use current primary sources and direct tests. Report
   conditions and limits.
@@ -99,8 +103,8 @@ touched comments only.
   observability. Handle expected errors where origin and meaning are known,
   never globally by name alone. Verify recovery and a nearby failure that must
   stay visible. Track unresolved causes after urgent mitigation.
-- When the user corrects you, shift left.
-- Verify a shared cause first. Consolidate repeated wrong decisions or,
+- Verify a shared cause first, including when the user corrects you.
+  Consolidate repeated wrong decisions or,
   if impractical, fix each instance and add a pattern check.
   Verify urgent mitigation and consolidation separately. Report
   out-of-scope issues after the primary task.
